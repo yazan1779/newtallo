@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دوري تل وعاوع الرياضي</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Arabic Font */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+        
+        :root {
+            --primary-color: #1a3a8f;
+            --secondary-color: #e63946;
+            --accent-color: #ffd166;
+            --dark-color: #0a1931;
+            --light-color: #f8f9fa;
+            --field-color: #2d6a4f;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(rgba(10, 25, 49, 0.9), rgba(26, 58, 143, 0.9)), url('https://images.unsplash.com/photo-1556056504-5c7696c4c28d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--light-color);
+        }
+
+        /* Define Fade In animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-item {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .match-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- Animation Delays (for Video Recording Effect) --- */
+        #match-1 {
+            animation-delay: 1s; 
+        }
+
+        #football-icon {
+            animation-delay: 1.5s; /* Appears after match 1 */
+        }
+
+        #match-2 {
+            animation-delay: 2s; /* Appears after the icon */
+        }
+        
+        #location-text {
+            animation-delay: 3s; /* Appears after match 2 */
+        }
+        
+        #attendance-text {
+            animation-delay: 3.5s; /* Appears after location */
+        }
+        /* ---------------------------------------------------- */
+
+        .team-name-input {
+            border: none;
+            border-bottom: 3px solid var(--accent-color); 
+            outline: none;
+            background-color: transparent;
+            font-weight: 800; 
+            text-align: center;
+            color: var(--light-color);
+            padding: 4px 8px;
+            font-size: 1.125rem;
+            transition: all 0.3s ease;
+        }
+
+        .team-name-input:focus {
+            border-bottom-color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .time-input {
+            border: 2px solid var(--primary-color); 
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 1.25rem; 
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: var(--light-color);
+            transition: all 0.3s ease;
+        }
+
+        .time-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .stadium-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stadium-effect::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            z-index: 1;
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            min-width: 80px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 209, 102, 0.7);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), #2a4ba0);
+            color: white;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 58, 143, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(26, 58, 143, 0.6);
+            background: linear-gradient(45deg, #2a4ba0, var(--primary-color));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--secondary-color), #f25c5c);
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(230, 57, 70, 0.6);
+        }
+
+        .btn-accent {
+            background: linear-gradient(45deg, var(--accent-color), #ffdf80);
+            color: var(--dark-color);
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.4);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 209, 102, 0.6);
+        }
+
+        .league-title {
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .league-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .vs-badge {
+            background: var(--secondary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 2rem;
+            color: var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 10px;
+            }
+            
+            .countdown-value {
+                font-size: 1.5rem;
+            }
+            
+            .team-logo-placeholder {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .vs-badge {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .countdown-item {
+                min-width: 60px;
+                padding: 8px;
+            }
+            
+            .countdown-value {
+                font-size: 1.2rem;
+            }
+            
+            .team-logo-placeholder {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .vs-badge {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 flex items-center justify-center">
+
+    <div class="w-full max-w-2xl space-y-6 mt-4 mb-4">
+        <!-- Main Title: League Name (Always visible) -->
+        <div class="text-center stadium-effect p-4 rounded-2xl bg-gradient-to-r from-green-900/30 to-blue-900/30 border border-green-500/30">
+            <h1 class="text-3xl md:text-5xl font-extrabold league-title tracking-wide mb-4">
+                دوري تل وعاوع الرياضي
+            </h1>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">أيام</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">ساعات</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">دقائق</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">ثواني</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Match 1 Card -->
+        <div class="match-card p-4 md:p-6 rounded-2xl border-l-8 border-green-500 animated-item" id="match-1">
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-green-300 border-b pb-2 border-green-200/30 flex items-center">
+                <i class="fas fa-futbol ml-2 text-yellow-400"></i> المباراة الأولى
+            </h2>
+            <div class="space-y-4 md:space-y-6">
+                <!-- Time and Date Input -->
+                <div class="text-center">
+                    <label for="time1" class="block text-sm font-medium text-green-200 mb-2">
+                        <i class="far fa-clock ml-1"></i> التوقيت/التاريخ:
+                    </label>
+                    <input type="text" id="time1" value="الأربعاء 3:00 مساءً"
+                           class="time-input w-full max-w-xs mx-auto" data-key="match1_time">
+                </div>
+                
+                <!-- Teams Input -->
+                <div class="flex flex-col sm:flex-row items-center justify-around space-y-4 md:space-y-6 sm:space-y-0">
+                    <div class="flex-1 min-w-0 text-center">
+                        <div class="team-logo-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <label for="team1a" class="block text-base font-medium text-green-200 mb-2">الفريق الأول</label>
+                        <input type="text" id="team1a" value="الزينبية"
+                               class="team-name-input w-full max-w-xs mx-auto" data-key="match1_teamA">
+                    </div>
+                    
+                    <div class="vs-badge pulse-animation my-2 sm:my-0">
+                        ضد
+                    </div>
+                    
+                    <div class="flex-1 min-w-0 text-center">
+                        <div class="team-logo-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <label for="team1b" class="block text-base font-medium text-green-200 mb-2">الفريق الثاني</label>
+                        <input type="text" id="team1b" value="حبرون"
+                               class="team-name-input w-full max-w-xs mx-auto" data-key="match1_teamB">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2. Football Icon Separator (Appears Second) -->
+        <div class="flex justify-center py-2 md:py-4 animated-item" id="football-icon">
+            <div class="relative">
+                <i class="fas fa-futbol text-4xl md:text-6xl text-green-400 pulse-animation"></i>
+                <div class="absolute -top-1 -right-1 md:-top-2 md:-right-2 w-4 h-4 md:w-6 md:h-6 bg-red-500 rounded-full animate-ping"></div>
+            </div>
+        </div>
+        
+        <!-- 3. Match 2 Card -->
+        <div class="match-card p-4 md:p-6 rounded-2xl border-l-8 border-green-500 animated-item" id="match-2">
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-green-300 border-b pb-2 border-green-200/30 flex items-center">
+                <i class="fas fa-futbol ml-2 text-yellow-400"></i> المباراة الثانية
+            </h2>
+
+            <div class="space-y-4 md:space-y-6">
+                <!-- Time and Date Input -->
+                <div class="text-center">
+                    <label for="time2" class="block text-sm font-medium text-green-200 mb-2">
+                        <i class="far fa-clock ml-1"></i> التوقيت/التاريخ:
+                    </label>
+                    <input type="text" id="time2" value="الأربعاء 4:00 مساءً"
+                           class="time-input w-full max-w-xs mx-auto" data-key="match2_time">
+                </div>
+                
+                <!-- Teams Input -->
+                <div class="flex flex-col sm:flex-row items-center justify-around space-y-4 md:space-y-6 sm:space-y-0">
+                    <div class="flex-1 min-w-0 text-center">
+                        <div class="team-logo-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <label for="team2a" class="block text-base font-medium text-green-200 mb-2">الفريق الأول</label>
+                        <input type="text" id="team2a" value="شباب الطليعي"
+                               class="team-name-input w-full max-w-xs mx-auto" data-key="match2_teamA">
+                    </div>
+                    
+                    <div class="vs-badge pulse-animation my-2 sm:my-0">
+                        ضد
+                    </div>
+                    
+                    <div class="flex-1 min-w-0 text-center">
+                        <div class="team-logo-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <label for="team2b" class="block text-base font-medium text-green-200 mb-2">الفريق الثاني</label>
+                        <input type="text" id="team2b" value="جب الأملس"
+                               class="team-name-input w-full max-w-xs mx-auto" data-key="match2_teamB">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Location Text (Appears Fourth) -->
+        <p id="location-text" class="animated-item text-lg md:text-2xl font-bold text-yellow-300 text-center pt-4 glow-text flex justify-center items-center">
+            <i class="fas fa-map-marker-alt ml-2"></i> الموقع: ملعب تلوعاوع
+        </p>
+
+        <!-- 5. Attendance Text (Appears Fifth) -->
+        <p id="attendance-text" class="animated-item text-2xl md:text-4xl font-extrabold text-white text-center glow-text pb-4 md:pb-8 pt-2 md:pt-4 stadium-effect p-4 rounded-xl">
+            <i class="fas fa-handshake mr-2"></i> حضوركم يشرفنا
+        </p>
+
+        <!-- Copyright Section -->
+        <div class="text-center pt-4 border-t border-gray-700/50 mt-4">
+            <p class="text-gray-400 text-sm">
+                حقوق النشر محفوظة &copy; <span class="text-yellow-400">Yazan Salm</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Countdown Timer -->
+    <script>
+        // Countdown Timer Function
+        function updateCountdown() {
+            // Set the target date (next Wednesday 3:00 PM)
+            const now = new Date();
+            const target = new Date();
+            
+            // Find next Wednesday
+            const daysUntilWednesday = (3 + 7 - now.getDay()) % 7 || 7;
+            target.setDate(now.getDate() + daysUntilWednesday);
+            target.setHours(15, 0, 0, 0); // 3:00 PM
+            
+            // If it's already past this Wednesday 3:00 PM, target next Wednesday
+            if (now > target) {
+                target.setDate(target.getDate() + 7);
+            }
+            
+            const timeDiff = target - now;
+            
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start the countdown timer
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Re-apply the fadeIn style to ensure animations trigger correctly on load
+            const animatedItems = document.querySelectorAll('.animated-item');
+            animatedItems.forEach(item => {
+                item.style.opacity = 0; 
+                void item.offsetWidth; 
+                item.style.opacity = 1; 
+            });
+        });
+    </script>
+
+</body>
+</html>
