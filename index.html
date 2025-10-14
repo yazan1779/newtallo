@@ -478,33 +478,39 @@
     <script>
         // Countdown Timer Function
         function updateCountdown() {
-            // Set the target date (next Wednesday 3:00 PM)
-            const now = new Date();
-            const target = new Date();
-            
-            // Find next Wednesday
-            const daysUntilWednesday = (3 + 7 - now.getDay()) % 7 || 7;
-            target.setDate(now.getDate() + daysUntilWednesday);
-            target.setHours(15, 0, 0, 0); // 3:00 PM
-            
-            // If it's already past this Wednesday 3:00 PM, target next Wednesday
-            if (now > target) {
-                target.setDate(target.getDate() + 7);
-            }
-            
-            const timeDiff = target - now;
-            
-            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
-            
-            document.getElementById('days').textContent = String(days).padStart(2, '0');
-            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-        }
-
+    // الحصول على الوقت الحالي حسب توقيت سوريا (UTC+3)
+    const now = new Date();
+    
+    // إنشاء تاريخ مستهدف (الأربعاء القادم 3:00 مساءً بتوقيت سوريا)
+    const target = new Date();
+    
+    // حساب الأربعاء القادم (اليوم 3 = الأربعاء)
+    const daysUntilWednesday = (3 + 7 - now.getDay()) % 7 || 7;
+    target.setDate(now.getDate() + daysUntilWednesday);
+    
+    // ضبط الوقت لـ 3:00 مساءً بتوقيت سوريا
+    target.setHours(15, 0, 0, 0); // 15 = 3:00 مساءً
+    
+    // إذا كان الوقت الحالي تجاوز موعد المباراة، نضيف أسبوع
+    if (now > target) {
+        target.setDate(target.getDate() + 7);
+    }
+    
+    // حساب الفرق الزمني
+    const timeDiff = target - now;
+    
+    // حساب الأيام، الساعات، الدقائق، الثواني
+    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+    
+    // تحديث العرض
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
         document.addEventListener('DOMContentLoaded', () => {
             // Start the countdown timer
             updateCountdown();
@@ -521,5 +527,4 @@
     </script>
 
 </body>
-
 </html>
